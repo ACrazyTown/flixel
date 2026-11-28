@@ -12,6 +12,7 @@ import flixel.util.FlxColor;
 import flixel.util.FlxDestroyUtil;
 import flixel.graphics.FlxBitmap;
 import flixel.graphics.textures.FlxTexture;
+import flixel.util.typeLimit.OneOfTwo;
 
 /**
  * `FlxBitmap` wrapper which is used for rendering.
@@ -26,11 +27,11 @@ class FlxGraphic implements IFlxDestroyable
 	public static var defaultPersist:Bool = false;
 
 	/**
-	 * Creates and caches FlxGraphic object from openfl.Assets key string.
+	 * Creates and caches FlxGraphic object from asset key string.
 	 *
-	 * @param   Source   `openfl.Assets` key string. For example: `"assets/image.png"`.
-	 * @param   Unique   Ensures that the `FlxBitmap` uses a new slot in the cache.
-	 *                   If `true`, then `FlxBitmap` for this `FlxGraphic` will be cloned, which means extra memory.
+	 * @param   Source   Asset key string. For example: `"assets/image.png"`.
+	 * @param   Unique   Ensures that the `BitmapData` uses a new slot in the cache.
+	 *                   If `true`, then `BitmapData` for this `FlxGraphic` will be cloned, which means extra memory.
 	 * @param   Key      Force the cache to use a specific key to index the bitmap.
 	 * @param   Cache    Whether to use graphic caching or not. Default value is `true`, which means automatic caching.
 	 * @return  Cached `FlxGraphic` object we just created.
@@ -397,6 +398,7 @@ class FlxGraphic implements IFlxDestroyable
 	 * All types of frames collection which had been added to this graphic object.
 	 * It helps to avoid map iteration, which produces a lot of garbage.
 	 */
+	@deprecated("frameCollectionTypes is deprecated, iterate frameCollections, instead")
 	var frameCollectionTypes:Array<FlxFrameCollectionType>;
 
 	/**
@@ -438,18 +440,20 @@ class FlxGraphic implements IFlxDestroyable
 	 * `FlxGraphic` constructor
 	 *
 	 * @param   key       Key string for this graphic object, with which you can get it from bitmap cache.
-	 * @param   texture   `FlxTexture` for this graphic object.
+	 * @param   texture   `FlxTexture` or `BitmapData` for this graphic object. If a `BitmapData` is passed in, it will be converted into a `FlxTexture`.
 	 * @param   persist   Whether or not this graphic stay in the cache after resetting it.
 	 *                    Default value is `false`, which means that this graphic will be destroyed at the cache reset.
 	 */
-	function new(key:String, texture:FlxTexture, ?persist:Bool)
+	function new(key:String, texture:OneOfTwo<FlxTexture, BitmapData>, ?persist:Bool)
 	{
 		this.key = key;
 		this.persist = (persist != null) ? persist : defaultPersist;
 
 		frameCollections = new Map<FlxFrameCollectionType, Array<Dynamic>>();
 		frameCollectionTypes = new Array<FlxFrameCollectionType>();
-		this.texture = texture;
+
+		if (texture != null)
+			this.texture = (texture is BitmapData) ? cast FlxTexture.fromBitmap(texture) : cast texture;
 
 		shader = new FlxShader();
 	}
@@ -499,11 +503,8 @@ class FlxGraphic implements IFlxDestroyable
 			return;
 
 		var collections:Array<FlxFramesCollection>;
-		for (collectionType in frameCollectionTypes)
-		{
-			collections = cast frameCollections.get(collectionType);
+		for (type => collections in frameCollections)
 			FlxDestroyUtil.destroyArray(collections);
-		}
 
 		frameCollections = null;
 		frameCollectionTypes = null;
