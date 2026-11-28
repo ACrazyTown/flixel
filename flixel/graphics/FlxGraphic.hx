@@ -12,6 +12,7 @@ import flixel.util.FlxColor;
 import flixel.util.FlxDestroyUtil;
 import flixel.graphics.FlxBitmap;
 import flixel.graphics.textures.FlxTexture;
+import flixel.util.typeLimit.OneOfTwo;
 
 /**
  * `FlxBitmap` wrapper which is used for rendering.
@@ -439,18 +440,20 @@ class FlxGraphic implements IFlxDestroyable
 	 * `FlxGraphic` constructor
 	 *
 	 * @param   key       Key string for this graphic object, with which you can get it from bitmap cache.
-	 * @param   texture   `FlxTexture` for this graphic object.
+	 * @param   texture   `FlxTexture` or `BitmapData` for this graphic object. If a `BitmapData` is passed in, it will be converted into a `FlxTexture`.
 	 * @param   persist   Whether or not this graphic stay in the cache after resetting it.
 	 *                    Default value is `false`, which means that this graphic will be destroyed at the cache reset.
 	 */
-	function new(key:String, texture:FlxTexture, ?persist:Bool)
+	function new(key:String, texture:OneOfTwo<FlxTexture, BitmapData>, ?persist:Bool)
 	{
 		this.key = key;
 		this.persist = (persist != null) ? persist : defaultPersist;
 
 		frameCollections = new Map<FlxFrameCollectionType, Array<Dynamic>>();
 		frameCollectionTypes = new Array<FlxFrameCollectionType>();
-		this.texture = texture;
+
+		if (texture != null)
+			this.texture = (texture is BitmapData) ? cast FlxTexture.fromBitmap(texture) : cast texture;
 
 		shader = new FlxShader();
 	}
