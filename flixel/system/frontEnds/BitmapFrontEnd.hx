@@ -357,7 +357,7 @@ class BitmapFrontEnd
 	{
 		if (_whitePixel == null)
 		{
-			var bd = new FlxBitmap(10, 10, true, FlxColor.WHITE);
+			var bd = new FlxBitmap(10, 10, FlxColor.WHITE);
 			var graphic:FlxGraphic = add(bd, true, "whitePixels");
 			graphic.persist = true;
 			_whitePixel = graphic.imageFrame.frame;
