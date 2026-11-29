@@ -12,6 +12,7 @@ import openfl.geom.ColorTransform;
 
 private inline var VERTICES_PER_QUAD = 4;
 
+@:access(flixel.graphics)
 #if !flash @:nullSafety(Strict) #end
 class FlxDrawQuadsItem extends FlxDrawBaseItem<FlxDrawQuadsItem>
 {
@@ -76,7 +77,7 @@ class FlxDrawQuadsItem extends FlxDrawBaseItem<FlxDrawQuadsItem>
 		}
 	}
 
-	#if !flash
+	#if (!flash && FLX_RENDER_DRAWQUADS)
 	// TODO: I was getting "Null safety: Cannot access "get_graphics" of a nullable value."
 	// and I'm not sure how to deal with it yet. This is a bandaid fix!
 	@:nullSafety(Off)
@@ -93,8 +94,9 @@ class FlxDrawQuadsItem extends FlxDrawBaseItem<FlxDrawQuadsItem>
 		final view = camera.viewQuad;
 
 		final shader = shader != null ? shader : graphics.shader;
-		shader.bitmap.input = graphics.bitmap;
+		shader.bitmap.input = graphics.texture._handle;
 		shader.bitmap.filter = (view.antialiasing || antialiasing) ? LINEAR : NEAREST;
+		shader.bitmap.wrap = resolveWrap(graphics.texture);
 		shader.alpha.value = alphas.toShaderValue();
 		
 		shader.colorMultiplier.value = colored ? colorMultipliers.toShaderValue() : cast null;
