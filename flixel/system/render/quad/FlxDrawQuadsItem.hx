@@ -4,8 +4,8 @@ import flixel.FlxCamera;
 import flixel.graphics.frames.FlxFrame;
 import flixel.system.render.quad.FlxDrawBaseItem.FlxDrawItemType;
 import flixel.math.FlxMatrix;
+import flixel.system.render.quad.FlxGraphicsShader;
 import flixel.math.FlxRect;
-import flixel.system.FlxAssets.FlxShader;
 import openfl.Vector;
 import openfl.display.ShaderParameter;
 import openfl.geom.ColorTransform;
@@ -18,7 +18,7 @@ class FlxDrawQuadsItem extends FlxDrawBaseItem<FlxDrawQuadsItem>
 {
 	static inline var VERTICES_PER_QUAD = 4;
 	
-	public var shader:Null<FlxShader> = null;
+	public var shader:Null<FlxGraphicsShader> = null;
 	
 	final rects = new RectVector();
 	final transforms = new MatrixVector();
@@ -81,6 +81,7 @@ class FlxDrawQuadsItem extends FlxDrawBaseItem<FlxDrawQuadsItem>
 	// TODO: I was getting "Null safety: Cannot access "get_graphics" of a nullable value."
 	// and I'm not sure how to deal with it yet. This is a bandaid fix!
 	@:nullSafety(Off)
+	@:haxe.warning("-WDeprecated")
 	override public function render(camera:FlxCamera):Void
 	{
 		if (rects.length == 0)

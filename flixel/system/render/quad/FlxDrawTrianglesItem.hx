@@ -6,7 +6,7 @@ import flixel.system.render.quad.FlxDrawBaseItem.FlxDrawItemType;
 import flixel.math.FlxMatrix;
 import flixel.math.FlxPoint;
 import flixel.math.FlxRect;
-import flixel.system.FlxAssets.FlxShader;
+import flixel.system.render.quad.FlxGraphicsShader;
 import flixel.util.FlxColor;
 import openfl.display.Graphics;
 import openfl.display.ShaderParameter;
@@ -27,7 +27,7 @@ class FlxDrawTrianglesItem extends FlxDrawBaseItem<FlxDrawTrianglesItem>
 	static var point:FlxPoint = FlxPoint.get();
 	static var rect:FlxRect = FlxRect.get();
 	
-	public var shader:FlxShader;
+	public var shader:FlxGraphicsShader;
 		
 	final colorMultipliers = new ColorMultVector();
 	final colorOffsets = new ColorOffsetVector();
@@ -51,7 +51,8 @@ class FlxDrawTrianglesItem extends FlxDrawBaseItem<FlxDrawTrianglesItem>
 		super();
 		type = FlxDrawItemType.TRIANGLES;
 	}
-	
+
+	@:haxe.warning("-WDeprecated")
 	override public function render(camera:FlxCamera):Void
 	{
 		if (numTriangles <= 0)
