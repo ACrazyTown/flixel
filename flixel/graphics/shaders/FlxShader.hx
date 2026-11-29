@@ -408,12 +408,9 @@ class FlxShader implements IFlxDestroyable
             return; 
         }
 
-        if (uniform.value.data != v || uniform.value.dimension != dimension)
-        {
-            uniform.value.data = v;
-            uniform.value.dimension = dimension;
-            uniform.dirty = true;
-        }
+        uniform.value.data = v;
+        uniform.value.dimension = dimension;
+        uniform.dirty = true;
     }
 
     /**
@@ -568,12 +565,9 @@ class FlxShader implements IFlxDestroyable
             return; 
         }
 
-        if (uniform.value.data != v || uniform.value.dimension != dimension)
-        {
-            uniform.value.data = v;
-            uniform.value.dimension = dimension;
-            uniform.dirty = true;
-        }
+        uniform.value.data = v;
+        uniform.value.dimension = dimension;
+        uniform.dirty = true;
     }
 
     /**
@@ -702,12 +696,9 @@ class FlxShader implements IFlxDestroyable
             return; 
         }
 
-        if (uniform.value.data != v || uniform.value.transpose != transpose)
-        {
-            uniform.value.data = v;
-            uniform.value.transpose = transpose;
-            uniform.dirty = true;
-        }
+        uniform.value.data = v;
+        uniform.value.transpose = transpose;
+        uniform.dirty = true;
     }
 
     /**
