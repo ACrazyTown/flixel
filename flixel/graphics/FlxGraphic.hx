@@ -13,6 +13,7 @@ import flixel.util.FlxDestroyUtil;
 import flixel.graphics.FlxBitmap;
 import flixel.graphics.textures.FlxTexture;
 import flixel.util.typeLimit.OneOfTwo;
+import openfl.display.BitmapData;
 
 /**
  * `FlxBitmap` wrapper which is used for rendering.
@@ -453,7 +454,9 @@ class FlxGraphic implements IFlxDestroyable
 		frameCollectionTypes = new Array<FlxFrameCollectionType>();
 
 		if (texture != null)
-			this.texture = (texture is BitmapData) ? cast FlxTexture.fromBitmap(texture) : cast texture;
+		{
+			this.texture = (texture is BitmapData) ? cast FlxTexture.fromBitmap(cast texture) : cast texture;
+		}
 
 		shader = new FlxShader();
 	}
